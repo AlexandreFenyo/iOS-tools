@@ -163,6 +163,7 @@
 "heatmap" = "ısı haritası";
 "SSL/TLS" = "SSL/TLS";
 "stop interfaces scan" = "arayüz taramasını durdur";
+"stop scan" = "taramayı durdur";
 "Wait while saving heat map..." = "Isı haritası kaydedilirken bekleyin...";
 "This may take up to a minute to produce a high resolution map.\nThe map will be saved into your photo roll." = "Yüksek çözünürlüklü bir harita oluşturmak bir dakika kadar sürebilir.\nHarita fotoğraf arşivinize kaydedilecek.";
 "help" = "yardım";

@@ -162,6 +162,7 @@
 "heatmap" = "тепловая карта";
 "SSL/TLS" = "SSL/TLS";
 "stop interfaces scan" = "остановить сканирование интерфейсов";
+"stop scan" = "остановить сканирование";
 "Wait while saving heat map..." = "Подождите, тепловая карта сохраняется…";
 "This may take up to a minute to produce a high resolution map.\nThe map will be saved into your photo roll." = "Создание карты высокого разрешения может занять до минуты.\nКарта будет сохранена в вашей медиатеке.";
 "help" = "справка";

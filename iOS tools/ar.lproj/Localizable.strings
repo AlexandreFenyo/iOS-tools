@@ -163,6 +163,7 @@
 "heatmap" = "خريطة حرارية";
 "SSL/TLS" = "SSL/TLS";
 "stop interfaces scan" = "إيقاف فحص الواجهات";
+"stop scan" = "إيقاف الفحص";
 "Wait while saving heat map..." = "انتظر أثناء حفظ الخريطة الحرارية...";
 "This may take up to a minute to produce a high resolution map.\nThe map will be saved into your photo roll." = "قد يستغرق إنشاء خريطة عالية الدقة ما يصل إلى دقيقة.\nستُحفظ الخريطة في مكتبة الصور.";
 "help" = "مساعدة";

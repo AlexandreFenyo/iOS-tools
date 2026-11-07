@@ -162,6 +162,7 @@
 "heatmap" = "peta haba";
 "SSL/TLS" = "SSL/TLS";
 "stop interfaces scan" = "hentikan imbasan antara muka";
+"stop scan" = "hentikan imbasan";
 "Wait while saving heat map..." = "Sila tunggu sementara peta haba disimpan...";
 "This may take up to a minute to produce a high resolution map.\nThe map will be saved into your photo roll." = "Ini mungkin mengambil masa sehingga seminit untuk menghasilkan peta resolusi tinggi.\nPeta akan disimpan dalam gulungan foto anda.";
 "help" = "bantuan";

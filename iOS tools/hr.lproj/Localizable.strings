@@ -162,6 +162,7 @@
 "heatmap" = "toplinska karta";
 "SSL/TLS" = "SSL/TLS";
 "stop interfaces scan" = "zaustavi skeniranje sučelja";
+"stop scan" = "zaustavi skeniranje";
 "Wait while saving heat map..." = "Pričekajte, toplinska karta se sprema...";
 "This may take up to a minute to produce a high resolution map.\nThe map will be saved into your photo roll." = "Izrada karte visoke razlučivosti može potrajati do minute.\nKarta će biti spremljena u vašu fototeku.";
 "help" = "pomoć";

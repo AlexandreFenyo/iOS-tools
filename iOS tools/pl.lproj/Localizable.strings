@@ -162,6 +162,7 @@
 "heatmap" = "mapa cieplna";
 "SSL/TLS" = "SSL/TLS";
 "stop interfaces scan" = "zatrzymaj skanowanie interfejsów";
+"stop scan" = "zatrzymaj skanowanie";
 "Wait while saving heat map..." = "Poczekaj, trwa zapisywanie mapy cieplnej…";
 "This may take up to a minute to produce a high resolution map.\nThe map will be saved into your photo roll." = "Utworzenie mapy w wysokiej rozdzielczości może potrwać do minuty.\nMapa zostanie zapisana w bibliotece zdjęć.";
 "help" = "pomoc";

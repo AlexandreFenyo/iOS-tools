@@ -162,6 +162,7 @@
 "heatmap" = "mappa di copertura";
 "SSL/TLS" = "SSL/TLS";
 "stop interfaces scan" = "interrompi scansione interfacce";
+"stop scan" = "interrompi scansione";
 "Wait while saving heat map..." = "Salvataggio della mappa di copertura in corso...";
 "This may take up to a minute to produce a high resolution map.\nThe map will be saved into your photo roll." = "La creazione di una mappa ad alta risoluzione può richiedere fino a un minuto.\nLa mappa verrà salvata nel tuo rullino foto.";
 "help" = "aiuto";

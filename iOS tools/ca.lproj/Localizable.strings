@@ -162,6 +162,7 @@
 "heatmap" = "mapa de calor";
 "SSL/TLS" = "SSL/TLS";
 "stop interfaces scan" = "aturar l'escaneig d'interfícies";
+"stop scan" = "aturar l'escaneig";
 "Wait while saving heat map..." = "Espereu mentre es desa el mapa de calor...";
 "This may take up to a minute to produce a high resolution map.\nThe map will be saved into your photo roll." = "Pot trigar fins a un minut a generar un mapa d'alta resolució.\nEl mapa es desarà al vostre rodet de fotos.";
 "help" = "ajuda";

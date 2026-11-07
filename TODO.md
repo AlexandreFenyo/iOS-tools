@@ -21,8 +21,9 @@
 chemin normal de `alex_main` (session fermée, walk suivant sain), résultats partiels transmis
 à `onEnd` avec le message « Walk interrupted ». Délai : entre deux requêtes, donc au plus ~4 s
 en UDP (`-r3 -t1`) si l'agent ne répond plus, et pas avant la fin d'un `connect()` TCP (~75 s).
-Reste à ajouter le déclencheur dans l'interface (onglet SNMP), en arrêtant aussi la boucle du
-scan des interfaces (`interface_loop`). Pour un arrêt immédiat, il faudrait remplacer
+Déclencheur fait (28 sept. 2026) : pendant un scan rapide, complet ou de débit des interfaces,
+le bouton qui l'a lancé devient « arrêter le scan » (icône clignotante), sans roue ni message ;
+pour le débit des interfaces, l'arrêt annule aussi la boucle `interface_loop`. Pour un arrêt immédiat, il faudrait remplacer
 `snmp_synch_response` par un envoi asynchrone et une boucle d'attente vérifiant l'indicateur.
 
 ## SNMP — tranche Catalyst x86_64 non testée à l'exécution

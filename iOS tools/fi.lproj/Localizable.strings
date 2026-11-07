@@ -162,6 +162,7 @@
 "heatmap" = "lämpökartta";
 "SSL/TLS" = "SSL/TLS";
 "stop interfaces scan" = "pysäytä liitäntöjen skannaus";
+"stop scan" = "pysäytä skannaus";
 "Wait while saving heat map..." = "Odota, lämpökarttaa tallennetaan...";
 "This may take up to a minute to produce a high resolution map.\nThe map will be saved into your photo roll." = "Tarkan kartan luominen voi kestää jopa minuutin.\nKartta tallennetaan kuvakirjastoosi.";
 "help" = "ohje";

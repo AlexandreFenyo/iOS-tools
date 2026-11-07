@@ -162,6 +162,7 @@
 "heatmap" = "bản đồ nhiệt";
 "SSL/TLS" = "SSL/TLS";
 "stop interfaces scan" = "dừng quét giao diện";
+"stop scan" = "dừng quét";
 "Wait while saving heat map..." = "Vui lòng chờ trong khi lưu bản đồ nhiệt...";
 "This may take up to a minute to produce a high resolution map.\nThe map will be saved into your photo roll." = "Việc tạo bản đồ độ phân giải cao có thể mất tới một phút.\nBản đồ sẽ được lưu vào thư viện ảnh.";
 "help" = "trợ giúp";

@@ -162,6 +162,7 @@
 "heatmap" = "varmekart";
 "SSL/TLS" = "SSL/TLS";
 "stop interfaces scan" = "stopp skanning av grensesnitt";
+"stop scan" = "stopp skanning";
 "Wait while saving heat map..." = "Lagrer varmekartet...";
 "This may take up to a minute to produce a high resolution map.\nThe map will be saved into your photo roll." = "Det kan ta opptil ett minutt å lage et kart i høy oppløsning.\nKartet lagres i bildebiblioteket ditt.";
 "help" = "hjelp";

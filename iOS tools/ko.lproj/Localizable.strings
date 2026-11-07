@@ -162,6 +162,7 @@
 "heatmap" = "히트맵";
 "SSL/TLS" = "SSL/TLS";
 "stop interfaces scan" = "인터페이스 스캔 중지";
+"stop scan" = "스캔 중지";
 "Wait while saving heat map..." = "히트맵 저장 중...";
 "This may take up to a minute to produce a high resolution map.\nThe map will be saved into your photo roll." = "고해상도 맵을 생성하는 데 최대 1분이 걸릴 수 있습니다.\n맵은 사진 보관함에 저장됩니다.";
 "help" = "도움말";

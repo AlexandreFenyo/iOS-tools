@@ -180,6 +180,7 @@
 
 // SNMPView
 "stop interfaces scan" = "arrêter le scan des interfaces";
+"stop scan" = "arrêter le scan";
 
 // HeatMapSwiftUIView
 "Wait while saving heat map..." = "Sauvegarde de la heat map en cours...";

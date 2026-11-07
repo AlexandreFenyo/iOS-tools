@@ -162,6 +162,7 @@
 "heatmap" = "熱度圖";
 "SSL/TLS" = "SSL/TLS";
 "stop interfaces scan" = "停止介面掃描";
+"stop scan" = "停止掃描";
 "Wait while saving heat map..." = "正在儲存熱度圖...";
 "This may take up to a minute to produce a high resolution map.\nThe map will be saved into your photo roll." = "製作高解析度地圖最多可能需要一分鐘。\n地圖會儲存到你的相簿中。";
 "help" = "輔助說明";

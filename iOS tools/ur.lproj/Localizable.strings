@@ -163,6 +163,7 @@
 "heatmap" = "ہیٹ میپ";
 "SSL/TLS" = "SSL/TLS";
 "stop interfaces scan" = "انٹرفیسز کا اسکین روکیں";
+"stop scan" = "اسکین روکیں";
 "Wait while saving heat map..." = "ہیٹ میپ محفوظ ہونے تک انتظار کریں...";
 "This may take up to a minute to produce a high resolution map.\nThe map will be saved into your photo roll." = "ہائی ریزولوشن نقشہ بنانے میں ایک منٹ تک لگ سکتا ہے۔\nنقشہ آپ کی فوٹو لائبریری میں محفوظ کیا جائے گا۔";
 "help" = "مدد";

@@ -162,6 +162,7 @@
 "heatmap" = "ヒートマップ";
 "SSL/TLS" = "SSL/TLS";
 "stop interfaces scan" = "インターフェースのスキャンを停止";
+"stop scan" = "スキャンを停止";
 "Wait while saving heat map..." = "ヒートマップを保存中...";
 "This may take up to a minute to produce a high resolution map.\nThe map will be saved into your photo roll." = "高解像度マップの作成には最大1分ほどかかることがあります。\nマップはカメラロールに保存されます。";
 "help" = "ヘルプ";

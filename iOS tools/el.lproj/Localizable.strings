@@ -163,6 +163,7 @@
 "heatmap" = "χάρτης θερμότητας";
 "SSL/TLS" = "SSL/TLS";
 "stop interfaces scan" = "διακοπή σάρωσης διεπαφών";
+"stop scan" = "διακοπή σάρωσης";
 "Wait while saving heat map..." = "Περιμένετε όσο αποθηκεύεται ο χάρτης θερμότητας...";
 "This may take up to a minute to produce a high resolution map.\nThe map will be saved into your photo roll." = "Η δημιουργία χάρτη υψηλής ανάλυσης μπορεί να διαρκέσει έως ένα λεπτό.\nΟ χάρτης θα αποθηκευτεί στη βιβλιοθήκη φωτογραφιών σας.";
 "help" = "βοήθεια";

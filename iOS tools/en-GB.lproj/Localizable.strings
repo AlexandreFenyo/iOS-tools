@@ -170,6 +170,7 @@
 "heatmap" = "heatmap";
 "SSL/TLS" = "SSL/TLS";
 "stop interfaces scan" = "stop interfaces scan";
+"stop scan" = "stop scan";
 "Wait while saving heat map..." = "Wait while saving heat map...";
 "This may take up to a minute to produce a high resolution map.\nThe map will be saved into your photo roll." = "This may take up to a minute to produce a high resolution map.\nThe map will be saved into your photo roll.";
 "help" = "help";

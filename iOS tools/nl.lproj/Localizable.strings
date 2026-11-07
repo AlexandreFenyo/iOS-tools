@@ -162,6 +162,7 @@
 "heatmap" = "heatmap";
 "SSL/TLS" = "SSL/TLS";
 "stop interfaces scan" = "scan van interfaces stoppen";
+"stop scan" = "scan stoppen";
 "Wait while saving heat map..." = "Heatmap wordt bewaard...";
 "This may take up to a minute to produce a high resolution map.\nThe map will be saved into your photo roll." = "Het maken van een kaart in hoge resolutie kan tot een minuut duren.\nDe kaart wordt in je fotobibliotheek bewaard.";
 "help" = "help";

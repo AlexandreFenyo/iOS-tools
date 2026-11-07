@@ -162,6 +162,7 @@
 "heatmap" = "heat map";
 "SSL/TLS" = "SSL/TLS";
 "stop interfaces scan" = "hentikan pemindaian antarmuka";
+"stop scan" = "hentikan pemindaian";
 "Wait while saving heat map..." = "Tunggu, heat map sedang disimpan...";
 "This may take up to a minute to produce a high resolution map.\nThe map will be saved into your photo roll." = "Pembuatan peta resolusi tinggi bisa memakan waktu hingga satu menit.\nPeta akan disimpan ke rol foto Anda.";
 "help" = "bantuan";

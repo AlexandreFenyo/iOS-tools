@@ -162,6 +162,7 @@
 "heatmap" = "ฮีตแมป";
 "SSL/TLS" = "SSL/TLS";
 "stop interfaces scan" = "หยุดสแกนอินเทอร์เฟซ";
+"stop scan" = "หยุดสแกน";
 "Wait while saving heat map..." = "กำลังบันทึกฮีตแมป โปรดรอสักครู่...";
 "This may take up to a minute to produce a high resolution map.\nThe map will be saved into your photo roll." = "การสร้างแผนที่ความละเอียดสูงอาจใช้เวลาถึงหนึ่งนาที\nแผนที่จะถูกบันทึกลงในม้วนฟิล์มของคุณ";
 "help" = "วิธีใช้";

@@ -162,6 +162,7 @@
 "heatmap" = "hőtérkép";
 "SSL/TLS" = "SSL/TLS";
 "stop interfaces scan" = "interfészvizsgálat leállítása";
+"stop scan" = "vizsgálat leállítása";
 "Wait while saving heat map..." = "Várjon, a hőtérkép mentése folyamatban...";
 "This may take up to a minute to produce a high resolution map.\nThe map will be saved into your photo roll." = "A nagy felbontású térkép elkészítése akár egy percig is tarthat.\nA térkép a fotókönyvtárába kerül mentésre.";
 "help" = "súgó";

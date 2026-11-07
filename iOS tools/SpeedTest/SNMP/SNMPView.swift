@@ -312,7 +312,26 @@ struct CommonButtonModifier: ViewModifier {
     }
 }
 
+// Clignotement continu (fondu), pour signaler qu'une action est en cours tant que la vue est affichée
+struct BlinkingModifier: ViewModifier {
+    @State private var dimmed = false
+
+    func body(content: Content) -> some View {
+        content
+            .opacity(dimmed ? 0.15 : 1.0)
+            .onAppear {
+                withAnimation(Animation.easeInOut(duration: 0.6).repeatForever(autoreverses: true)) {
+                    dimmed = true
+                }
+            }
+    }
+}
+
 extension View {
+    func blinking() -> some View {
+        self.modifier(BlinkingModifier())
+    }
+
     func commonButtonStyle(isManagerAvailable: Bool, isHostEmpty: Bool) -> some View {
         self.modifier(CommonButtonModifier(isManagerAvailable: isManagerAvailable, isHostEmpty: isHostEmpty))
     }
@@ -478,6 +497,13 @@ struct SNMPView: View {
     @State private var oid_info: OIDInfos?
 
     @State private var interface_loop = false
+    @State private var loop_task: Task<Void, Never>?
+
+    // Scan en cours (rapide, complet ou débit des interfaces) : son bouton devient un bouton
+    // d'arrêt clignotant, les autres sont grisés, sans roue ni message
+    private enum ManualScan { case fast, full, interfaces }
+    @State private var manual_scan: ManualScan?
+    @State private var stop_requested = false
 
     @EnvironmentObject var current_selected_target_simple: SNMPTargetSimple
 
@@ -519,11 +545,17 @@ struct SNMPView: View {
         _ = rootNode.filter(str, greenOnly: interface_loop)
     }
     
+    // Boucle du scan des interfaces. Elle est mémorisée pour être annulée à l'arrêt : sinon,
+    // après un arrêt suivi d'une relance en moins de 5 s, l'ancienne boucle se réveillait et
+    // tournait en même temps que la nouvelle. Un walk n'est lancé que si le précédent est
+    // terminé (le manager refuse sinon un second walk simultané).
     private func doLoop(command: [String], message: String) {
-        walk(command, message: message, onEnd: onEndLoop)
-        Task { @MainActor in
-            while (interface_loop) {
-                walk(command, message: message, onEnd: onEndLoop)
+        loop_task?.cancel()
+        loop_task = Task { @MainActor in
+            while interface_loop && !Task.isCancelled {
+                if is_manager_available_obj.available {
+                    walk(command, message: message, onEnd: onEndLoop)
+                }
                 try? await Task.sleep(nanoseconds: 5_000_000_000)
             }
         }
@@ -535,7 +567,13 @@ struct SNMPView: View {
             try SNMPManager.manager.pushArray(str_array)
             is_manager_available_obj.setAvailability(false, message: message)
             try SNMPManager.manager.walk() { oid_root, errbuf in
-                if !errbuf.isEmpty {
+                // La boucle du débit des interfaces enchaîne les walks : son bouton d'arrêt
+                // reste affiché jusqu'à la fin du dernier walk après l'arrêt
+                if !interface_loop {
+                    manual_scan = nil
+                    stop_requested = false
+                }
+                if !errbuf.isEmpty && errbuf != "Walk interrupted" {
                     if errbuf.starts(with: "Timeout: No Response from udp:") {
                         if oid_root.children.count == 0 {
                             alert = errbuf
@@ -571,6 +609,46 @@ struct SNMPView: View {
         }
     }
     
+    // Bouton d'arrêt d'un scan, à la place du bouton qui l'a lancé. L'arrêt passe par la
+    // bibliothèque C (alex_walk_stop) : le walk se termine entre deux requêtes et les
+    // résultats déjà reçus sont affichés.
+    private func stopScanButton() -> some View {
+        Button(action: {
+            if manual_scan == .interfaces {
+                withAnimation(Animation.easeInOut(duration: 0.5)) {
+                    interface_loop = false
+                    oid_time_series.reset()
+                    // Restore the full tree now that the green filter is off
+                    applyFilter(highlight)
+                }
+                // La boucle ne relance plus de walk ; celui en cours, s'il y en a un, est
+                // interrompu et sa fin normale rend le manager disponible (le rendre disponible
+                // ici de force laisserait relancer un walk pendant que l'ancien tourne).
+                loop_task?.cancel()
+                loop_task = nil
+                if is_manager_available_obj.available {
+                    // Arrêt pendant la pause entre deux walks : rien à interrompre
+                    manual_scan = nil
+                    master_view_controller.addTrace("SNMP: stopped scan for \(current_selected_target_simple.host)")
+                    return
+                }
+            }
+            stop_requested = true
+            SNMPManager.manager.stopWalk()
+            master_view_controller.addTrace("SNMP: stopped scan for \(current_selected_target_simple.host)")
+        })
+        {
+            Image(systemName: "stop.circle")
+                .font(.system(size: 20, weight: .bold))
+                .foregroundColor(Color(COLORS.standard_background))
+                .blinking()
+            Text("stop scan")
+                .font(.custom("Arial Narrow", size: 14))
+                .foregroundColor(Color(COLORS.standard_background))
+        }
+        .commonButtonStyle(isManagerAvailable: !stop_requested, isHostEmpty: false)
+    }
+
     var body: some View {
         ZStack {
             VStack {
@@ -594,9 +672,13 @@ struct SNMPView: View {
                 
                 if isTargetExpanded == true {
                     HStack {
+                        if manual_scan == .fast {
+                            stopScanButton()
+                        } else {
                         Button(action: {
                             var str_array = SNMPManager.manager.getWalkCommandLineFromTarget(target: SNMPTarget(current_selected_target_simple))
                             str_array.append(".1.3.6.1.2.1.1")
+                            manual_scan = .fast
                             walk(str_array, message: "SNMP walk for \(current_selected_target_simple.host)\(current_selected_target_simple.transport_proto == .TCP ? " - TCP timeout: 75s" : "")")
                             master_view_controller.addTrace("SNMP: simple scan for \(current_selected_target_simple.host)")
                         })
@@ -604,21 +686,24 @@ struct SNMPView: View {
                             Image(systemName: "list.dash.header.rectangle")
                                 .font(.system(size: 20, weight: .bold))
                                 .foregroundColor(Color(COLORS.standard_background))
-                            if !interface_loop {
-                                Text("fast scan")
-                                    .font(.custom("Arial Narrow", size: 14))
-                                    .foregroundColor(Color(COLORS.standard_background))
-                            }
+                            Text("fast scan")
+                                .font(.custom("Arial Narrow", size: 14))
+                                .foregroundColor(Color(COLORS.standard_background))
                         }
-                        .commonButtonStyle(isManagerAvailable: is_manager_available_obj.available && !interface_loop, isHostEmpty: current_selected_target_simple.host.isEmpty)
+                        .commonButtonStyle(isManagerAvailable: is_manager_available_obj.available && manual_scan == nil, isHostEmpty: current_selected_target_simple.host.isEmpty)
+                        }
 
                         Spacer()
                         
+                        if manual_scan == .full {
+                            stopScanButton()
+                        } else {
                         Button(action: {
                             var str_array = SNMPManager.manager.getWalkCommandLineFromTarget(target: SNMPTarget(current_selected_target_simple))
                             // Racine .1 : tout l'arbre, y compris les MIB privées (enterprises),
                             // et non la seule mib-2 que snmpwalk parcourt par défaut
                             str_array.append(".1")
+                            manual_scan = .full
                             walk(str_array, message: "SNMP walk for \(current_selected_target_simple.host)\(current_selected_target_simple.transport_proto == .TCP ? " - TCP timeout: 75s" : "")")
                             master_view_controller.addTrace("SNMP: full scan for \(current_selected_target_simple.host)")
                         })
@@ -626,18 +711,21 @@ struct SNMPView: View {
                             Image(systemName: "list.bullet.rectangle.fill")
                                 .font(.system(size: 20, weight: .bold))
                                 .foregroundColor(Color(COLORS.standard_background))
-                            if !interface_loop {
-                                Text("full scan")
-                                    .font(.custom("Arial Narrow", size: 14))
-                                    .foregroundColor(Color(COLORS.standard_background))
-                            }
+                            Text("full scan")
+                                .font(.custom("Arial Narrow", size: 14))
+                                .foregroundColor(Color(COLORS.standard_background))
                         }
-                        .commonButtonStyle(isManagerAvailable: is_manager_available_obj.available && !interface_loop, isHostEmpty: current_selected_target_simple.host.isEmpty)
+                        .commonButtonStyle(isManagerAvailable: is_manager_available_obj.available && manual_scan == nil, isHostEmpty: current_selected_target_simple.host.isEmpty)
+                        }
 
                         Spacer()
                         
+                        if manual_scan == .interfaces {
+                            stopScanButton()
+                        } else {
                         Button(action: {
                             oid_time_series.reset()
+                            manual_scan = .interfaces
                             withAnimation(Animation.easeInOut(duration: 0.5)) {
                                 interface_loop = true
                             }
@@ -652,37 +740,11 @@ struct SNMPView: View {
                             Image(systemName: "chart.xyaxis.line")
                                 .font(.system(size: 20, weight: .bold))
                                 .foregroundColor(Color(COLORS.standard_background))
-                            if !interface_loop {
-                                Text("scan interfaces speed")
-                                    .font(.custom("Arial Narrow", size: 14))
-                                    .foregroundColor(Color(COLORS.standard_background))
-                            }
+                            Text("scan interfaces speed")
+                                .font(.custom("Arial Narrow", size: 14))
+                                .foregroundColor(Color(COLORS.standard_background))
                         }
-                        .commonButtonStyle(isManagerAvailable: is_manager_available_obj.available && !interface_loop, isHostEmpty: current_selected_target_simple.host.isEmpty)
-                        
-                        if interface_loop {
-                            Button(action: {
-                                withAnimation(Animation.easeInOut(duration: 0.5)) {
-                                    interface_loop = false
-                                    oid_time_series.reset()
-                                    // Restore the full tree now that the green filter is off
-                                    applyFilter(highlight)
-                                }
-                                // Hide the "SNMP walk in progress" spinner/message right away:
-                                // no new walk is started after stop, and an in-flight walk would
-                                // otherwise keep availability false until it (slowly) completes.
-                                is_manager_available_obj.setAvailability(true)
-                                master_view_controller.addTrace("SNMP: stopped interfaces scan")
-                            })
-                            {
-                                Image(systemName: "stop.circle")
-                                    .font(.system(size: 20, weight: .bold))
-                                    .foregroundColor(Color(COLORS.standard_background))
-                                Text("stop interfaces scan")
-                                    .font(.custom("Arial Narrow", size: 14))
-                                    .foregroundColor(Color(COLORS.standard_background))
-                            }
-                            .commonButtonStyle(isManagerAvailable: true, isHostEmpty: false)
+                        .commonButtonStyle(isManagerAvailable: is_manager_available_obj.available && manual_scan == nil, isHostEmpty: current_selected_target_simple.host.isEmpty)
                         }
                     }
                     .background(Color(COLORS.toolbar_background)).opacity(0.9)
@@ -692,12 +754,9 @@ struct SNMPView: View {
                     .padding(.bottom, 10)
                 }
                 
-                if !is_manager_available_obj.available {
-                    ProgressView()
-                        .progressViewStyle(CircularProgressViewStyle())
-                        .scaleEffect(1.5)
-                        .padding(.bottom, 15)
-                    
+                // Plus de roue : un scan est signalé par son bouton d'arrêt clignotant. Reste le
+                // message d'une vérification d'agent en arrière-plan (« Checking SNMP agent on … »)
+                if !is_manager_available_obj.available && manual_scan == nil {
                     if let msg = SNMPAvailability.shared.getMessage() {
                         Text(msg)
                             .font(.subheadline)

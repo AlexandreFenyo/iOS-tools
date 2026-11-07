@@ -163,6 +163,7 @@
 "heatmap" = "מפת חום";
 "SSL/TLS" = "SSL/TLS";
 "stop interfaces scan" = "עצירת סריקת הממשקים";
+"stop scan" = "עצירת הסריקה";
 "Wait while saving heat map..." = "המתינו בזמן שמירת מפת החום...";
 "This may take up to a minute to produce a high resolution map.\nThe map will be saved into your photo roll." = "יצירת מפה ברזולוציה גבוהה עשויה להימשך עד דקה.\nהמפה תישמר בספריית התמונות שלכם.";
 "help" = "עזרה";

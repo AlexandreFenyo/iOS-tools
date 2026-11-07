@@ -162,6 +162,7 @@
 "heatmap" = "tepelná mapa";
 "SSL/TLS" = "SSL/TLS";
 "stop interfaces scan" = "zastavit skenování rozhraní";
+"stop scan" = "zastavit skenování";
 "Wait while saving heat map..." = "Počkejte, ukládá se tepelná mapa…";
 "This may take up to a minute to produce a high resolution map.\nThe map will be saved into your photo roll." = "Vytvoření mapy ve vysokém rozlišení může trvat až minutu.\nMapa bude uložena do knihovny fotek.";
 "help" = "nápověda";

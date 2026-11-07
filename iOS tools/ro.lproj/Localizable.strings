@@ -162,6 +162,7 @@
 "heatmap" = "hartă termică";
 "SSL/TLS" = "SSL/TLS";
 "stop interfaces scan" = "oprește scanarea interfețelor";
+"stop scan" = "oprește scanarea";
 "Wait while saving heat map..." = "Așteptați, harta termică se salvează...";
 "This may take up to a minute to produce a high resolution map.\nThe map will be saved into your photo roll." = "Generarea unei hărți de înaltă rezoluție poate dura până la un minut.\nHarta va fi salvată în fototeca dvs.";
 "help" = "ajutor";

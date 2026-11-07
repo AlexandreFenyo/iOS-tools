@@ -163,6 +163,7 @@
 "heatmap" = "ஹீட் மேப்";
 "SSL/TLS" = "SSL/TLS";
 "stop interfaces scan" = "இடைமுக ஸ்கேனை நிறுத்து";
+"stop scan" = "ஸ்கேனை நிறுத்து";
 "Wait while saving heat map..." = "ஹீட் மேப் சேமிக்கப்படும்வரை காத்திருக்கவும்...";
 "This may take up to a minute to produce a high resolution map.\nThe map will be saved into your photo roll." = "உயர் தெளிவுத்திறன் வரைபடத்தை உருவாக்க ஒரு நிமிடம் வரை ஆகலாம்.\nவரைபடம் உங்கள் பட நூலகத்தில் சேமிக்கப்படும்.";
 "help" = "உதவி";
